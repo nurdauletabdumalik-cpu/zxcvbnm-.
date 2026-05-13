@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Background Video</title>
+
+    <style>
+      body {
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        padding: 0px;
+        margin: 0px;
+      }
+      .bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+      }
+      .container {
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 40px;
+        background-color: rgba(0, 0, 59, 0.267);
+        border-radius: 20px;
+      }
+      .planets {
+        display: flex;
+        gap: 25px;
+        font-size: 12px;
+        z-index: 1;
+        text-decoration: none;
+        color: white;
+      }
+      .planets p {
+        cursor: pointer;
+        transition: 0.4s;
+      }
+      .planets p:hover {
+        background-color: rgb(255, 255, 255);
+        padding: 5px;
+        border-radius: 10px;
+        transform: matrix(1.2s);
+        color: black;
+      }
+      .planet-box {
+        width: 350px;
+        background: #07072457;
+        padding: 20px;
+        color: white;
+        font-family: Arial;
+        border-radius: 20px;
+      }
+
+      #planetTitle {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      #planetText {
+        color: #cfcfe6;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .tab {
+        padding: 18px;
+        background: transparent;
+        border: 1px solid #ffffff;
+        color: white;
+        cursor: pointer;
+        text-align: left;
+        transition: 0.3s;
+      }
+
+      .tab.active {
+        background: #8000ff;
+        border: none;
+      }
+      .info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 150px;
+        margin-top: 50px;
+      }
+      .planets a {
+        text-decoration: none;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="12116156_3840_2160_24fps.mp4" type="video/mp4" />
+    </video>
+
+    <div class="container">
+      <h1>THE PLANETS</h1>
+      <div class="planets">
+        <a href=""><p>MERCURY</p></a>
+        <a href=""><p>VENUS</p></a>
+        <a href="http://127.0.0.1:5500/index.html"><p>EARTH</p></a>
+        <a href=""><p>MARS</p></a>
+        <a href=""><p>JUPITER</p></a>
+        <a href=""><p>SATURN</p></a>
+        <a href=""><p>URANUS</p></a>
+        <a href=""><p>NEPTUNE</p></a>
+      </div>
+    </div>
+    <div class="info">
+      <img style="height: 500px" src="/image (89).png" alt="" />
+      <div class="planet-box">
+        <h1 id="planetTitle">EARTH</h1>
+
+        <p id="planetText">
+          Third planet from the Sun and the only known planet to harbor life.
+          About 29.2% of Earth’s surface is land with remaining 70.8% is covered
+          with water. Earth’s distance from the Sun, physical properties and
+          geological history have allowed life to evolve and thrive.
+        </p>
+
+        <div class="buttons">
+          <button class="tab active" onclick="changePlanet('overview', this)">
+            01 OVERVIEW
+          </button>
+
+          <button class="tab" onclick="changePlanet('structure', this)">
+            02 INTERNAL STRUCTURE
+          </button>
+
+          <button class="tab" onclick="changePlanet('geology', this)">
+            03 SURFACE GEOLOGY
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      function changePlanet(type, btn) {
+        const title = document.getElementById("planetTitle");
+        const text = document.getElementById("planetText");
+
+        if (type === "overview") {
+          title.innerText = "EARTH";
+          text.innerText =
+            "Third planet from the Sun and the only known planet to harbor life.";
+        }
+
+        if (type === "structure") {
+          title.innerText = "STRUCTURE";
+          text.innerText = "Earth has crust, mantle and core layers inside.";
+        }
+
+        if (type === "geology") {
+          title.innerText = "GEOLOGY";
+          text.innerText = "Earth surface changes because of tectonic plates.";
+        }
+
+        document.querySelectorAll(".tab").forEach((el) => {
+          el.classList.remove("active");
+        });
+
+        btn.classList.add("active");
+      }
+    </script>
+  </body>
+</html>
